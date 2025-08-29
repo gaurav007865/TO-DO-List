@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNISOFT • Welcome</title>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <header class="main-header">
+    <nav class="nav-bar">
+      <div class="logo">UNISOFT TODO</div>
+      <div class="auth-buttons">
+        <a class="btn login-btn" href="login.html">Login</a>
+        <a class="btn signup-btn" href="sign-up.html">Sign Up</a>
+      </div>
+    </nav>
+    <p class="tagline">Lightweight, fast and simple task manager built for you.</p>
+  </header>
+
+  <section class="hero">
+    <h2>Organize your day with style</h2>
+    <p>Capture tasks, set priorities and due dates, and stay focused with an elegant, animated UI.</p>
+    <a href="login.html" class="cta-button">Get Started</a>
+  </section>
+
+  <footer>
+    © <span id="year"></span> UNISOFT • All rights reserved
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
+

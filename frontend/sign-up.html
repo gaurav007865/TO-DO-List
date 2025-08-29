@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>UNISOFT Sign Up</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body class="signup-page">
+<div class="bg-video">
+    <video autoplay muted loop playsinline>
+        <source src="videos/signup.mp4" type="video/mp4">
+    </video>
+</div>
+<header class="top-nav">
+    <nav class="nav-inner">
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Portfolio</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Help</a></li>
+        </ul>
+        <div class="nav-search">
+            <input type="text" placeholder="Search...">
+            <i class='bx bx-search'></i>
+        </div>
+    </nav>
+</header>
+<main class="auth-card">
+    <section class="pane left-pane">
+        <div class="illustration">
+            <img class="hero-image" src="https://img.freepik.com/premium-vector/user-icon-icon_1076610-59410.jpg" alt="Welcome illustration">
+        </div>
+    </section>
+    <section class="pane right-pane">
+        <form id="signupForm" class="auth-form">
+            <h1>Sign Up</h1>
+            <label class="line-input">
+                <span>Username</span>
+                <div class="input-wrap">
+                    <input type="text" id="email" placeholder="" required>
+                    <i class='bx bxs-user'></i>
+                </div>
+            </label>
+            <label class="line-input">
+                <span>Password</span>
+                <div class="input-wrap">
+                    <input type="password" id="password" placeholder="" required>
+                    <i class='bx bxs-lock-alt'></i>
+                </div>
+            </label>
+            <div class="form-row small">
+                <label class="remember"><input type="checkbox"> Remember Me</label>
+            </div>
+            <button type="submit" class="bottom wide">Register</button>
+            <div class="muted center small">Already have an account? <a href="login.html">Login</a></div>
+        </form>
+    </section>
+</main>
+<script>
+    document.getElementById("signupForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const raw = localStorage.getItem("USERS");
+        const users = raw ? JSON.parse(raw) : [];
+        const exists = users.some(u => u.email === email);
+        if (exists) {
+            alert("User already exists");
+            return;
+        }
+        users.push({ email, password });
+        localStorage.setItem("USERS", JSON.stringify(users));
+        localStorage.setItem("USER", email);
+        localStorage.setItem("USERIN", "TRUE");
+        window.location.href = "home.html";
+    });
+</script>
+</body>
+</html>

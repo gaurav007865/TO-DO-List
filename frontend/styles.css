@@ -1,0 +1,204 @@
+*{
+                margin: 0;
+                padding: 0;
+                box-sizing:border-box;
+                font-family: "Poppins",sans-serif;
+              }
+              .bg-video{
+                position: fixed;
+                inset: 0;
+                z-index: -1;
+                overflow: hidden;
+              }
+              .bg-video video{
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                filter: saturate(1.1) brightness(0.6);
+              }
+
+              /* Top Navbar */
+              .top-nav{ padding:16px 24px; }
+              .nav-inner{ max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
+              .nav-links{ list-style:none; display:flex; gap:18px; }
+              .nav-links a{ color:#fff; text-decoration:none; opacity:0.9; }
+              .nav-search{ position:relative; }
+              .nav-search input{ padding:10px 36px 10px 12px; border-radius:24px; border:1px solid rgba(255,255,255,0.25); background:rgba(0,0,0,0.2); color:#fff; outline:none; }
+              .nav-search i{ position:absolute; right:12px; top:50%; transform:translateY(-50%); color:#fff; opacity:0.85; }
+
+              /* Glass split auth card */
+              .auth-card{ max-width:1100px; margin:24px auto; display:grid; grid-template-columns: 1fr 1fr; gap:0; border-radius:18px; overflow:hidden; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); backdrop-filter: blur(14px); box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+              .pane{ padding:32px 36px; min-height:520px; display:flex; flex-direction:column; justify-content:center; }
+              .left-pane{ color:#fff; background: radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.08), transparent); }
+              .right-pane{ color:#fff; background: rgba(0,0,0,0.25); }
+              .brand{ font-weight:700; opacity:0.9; margin-bottom:16px; }
+              .left-pane h2{ font-size:34px; line-height:1.15; margin:8px 0 12px; }
+              .left-pane p{ opacity:0.9; max-width:420px; }
+              .socials{ margin-top:18px; display:flex; gap:12px; font-size:20px; opacity:0.95; }
+
+              /* Illustration image */
+              .illustration{ display:flex; justify-content:center; align-items:center; width:100%; }
+              .hero-image{ width:100%; max-width:520px; height:auto; border-radius:16px; box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+
+              .auth-form{ width:100%; max-width:420px; margin:0 auto; }
+              .auth-form h1{ text-align:center; margin-bottom:18px; }
+              .line-input{ display:block; margin:14px 0; }
+              .line-input span{ display:block; font-size:14px; opacity:0.9; margin-bottom:6px; }
+              .input-wrap{ position:relative; }
+              .input-wrap input{ width:100%; background:transparent; border:none; border-bottom:2px solid rgba(255,255,255,0.5); padding:10px 36px 10px 4px; color:#fff; outline:none; }
+              .input-wrap i{ position:absolute; right:8px; bottom:10px; opacity:0.8; }
+              .form-row{ display:flex; justify-content:space-between; align-items:center; margin:8px 0 16px; }
+              .form-row.small{ font-size:14px; }
+              .remember input{ accent-color:#f59e0b; }
+              .muted{ color:rgba(255,255,255,0.85); }
+              .muted.center{ text-align:center; }
+              .muted.small{ font-size:14px; }
+              .bottom.wide{ width:100%; height:48px; background: linear-gradient(135deg, #ef4444, #f59e0b); border:none; border-radius:24px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); cursor:pointer; color:#fff; font-weight:700; }
+
+              @media (max-width: 900px){
+                .auth-card{ grid-template-columns:1fr; }
+                .left-pane{ min-height:320px; }
+              }
+               body{
+                display: flex;
+                justify-content:center;
+                align-items:center;
+                min-height:100dvh;
+                 background: linear-gradient(135deg, #7f1d1d, #7c2d12);
+                background-size:cover;
+                background-position: center;
+              }
+
+               .wrapper{
+                
+                justify-content:center;
+                align-items:center;
+                width:420px;
+                height:480px;
+                background:rgba(255,255,255,0.08);
+                border:1px solid rgba(255,255,255,0.12);
+                backdrop-filter: blur(16px);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+                color:white;
+                border-radius: 16px;
+                padding:32px 36px;
+              }
+
+              .wrapper h1 {
+                font-size:34px;
+                text-align:center;
+              }
+
+              .wrapper .input-box{
+                position:relative;
+                width:100%;
+                height:50px;
+                margin:30px 0;
+              }
+
+              .input-box input{
+                width:100%;
+                height:100%;
+                background:rgba(255,255,255,0.08);
+                border:none;
+                outline:none;
+                border:1px solid rgba(255,255,255,0.2);
+                border-radius:12px;
+                font-size:16px;
+                color:white;
+                padding:14px 44px 14px 14px;
+
+
+            }
+
+            .input-box input::placeholder{
+                color:#cbd5e1;
+            }
+
+            .input-box i{
+                position:absolute;
+                right:20px;
+                top:50%;
+                transform:translateY(-50%);
+                font-size:20px;
+            }
+
+            .wrapper .remenber-forget{
+                display:flex;
+                justify-content:space-between;
+                font-size:14.5px;
+                margin:-15px 0 15px;
+            }
+
+            .remenber-forget label input{
+             accent-color:white;
+             margin-right:3px;
+            }
+
+            .remenber-forget a{
+                color:white;
+                text-decoration: none;
+
+            }
+
+            .remenber-forget a:hover{
+                text-decoration: underline;
+            }
+
+            .wrapper .bottom {
+                width:100%;
+                height:48px;
+                background: linear-gradient(135deg, #ef4444, #f59e0b);
+                border:none;
+                outline:none;
+                border-radius:12px;
+                box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+                cursor: pointer;
+                font-size:16px;
+                color:  white;
+                font-weight: 600;
+             }
+
+            
+
+             .wrapper .register-link{
+                font-size:14.5px;
+                text-align:center;
+                margin: 20px 0 15px;
+                padding-top: 20px;
+
+             }
+
+             .register-link p a {
+                color:white;
+                text-decoration: none;
+                font-weight: 600;
+
+             }
+
+             .register-link p a:hover {
+                text-decoration:underline ;
+
+             }
+
+              /* Login page: deeper red focus */
+              body.login-page{
+                 background: radial-gradient(1000px 500px at 15% 15%, rgba(239,68,68,0.25), transparent),
+                             radial-gradient(1000px 500px at 85% 85%, rgba(127,29,29,0.25), transparent),
+                             linear-gradient(135deg, #7f1d1d, #991b1b);
+              }
+
+              /* Signup page: more saffron/orange energy */
+              body.signup-page{
+                 background: radial-gradient(1000px 500px at 15% 15%, rgba(245,158,11,0.25), transparent),
+                             radial-gradient(1000px 500px at 85% 85%, rgba(234,88,12,0.25), transparent),
+                             linear-gradient(135deg, #7c2d12, #b45309);
+              }
+
+             /* Button variations per page */
+             body.login-page .wrapper .bottom{
+                 background: linear-gradient(135deg, #dc2626, #f97316);
+             }
+             body.signup-page .wrapper .bottom{
+                 background: linear-gradient(135deg, #f97316, #f59e0b);
+             }

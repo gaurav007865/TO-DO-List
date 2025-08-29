@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>UNISOFT Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body class="login-page">
+<div class="bg-video">
+    <video autoplay muted loop playsinline>
+        <source src="videos/login.mp4" type="video/mp4">
+    </video>
+</div>
+<header class="top-nav">
+    <nav class="nav-inner">
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Portfolio</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Help</a></li>
+        </ul>
+        <div class="nav-search">
+            <input type="text" placeholder="Search...">
+            <i class='bx bx-search'></i>
+        </div>
+    </nav>
+</header>
+<main class="auth-card">
+    <section class="pane left-pane">
+        <div class="illustration">
+            <img class="hero-image" src="images/left-illustration.png" alt="Welcome illustration">
+        </div>
+    </section>
+    <section class="pane right-pane">
+        <form id="loginForm" class="auth-form">
+            <h1>Sign In</h1>
+            <label class="line-input">
+                <span>Email</span>
+                <div class="input-wrap">
+                    <input type="text" id="email" placeholder="" required>
+                    <i class='bx bxs-envelope'></i>
+                </div>
+            </label>
+            <label class="line-input">
+                <span>Password</span>
+                <div class="input-wrap">
+                    <input type="password" id="password" placeholder="" required>
+                    <i class='bx bxs-lock-alt'></i>
+                </div>
+            </label>
+            <div class="form-row small">
+                <label class="remember"><input type="checkbox"> Remember Me</label>
+                <a href="#" class="muted">Forgot Password</a>
+            </div>
+            <button type="submit" class="bottom wide">Log In</button>
+            <div class="muted center small">Create A New Account? <a href="sign-up.html">Sign Up</a></div>
+        </form>
+    </section>
+</main>
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const raw = localStorage.getItem("USERS");
+        const users = raw ? JSON.parse(raw) : [];
+        const user = users.find(u => u.email === email);
+        if (!user) {
+            alert("User not found. Please sign up first.");
+            return;
+        }
+        if (user.password !== password) {
+            alert("Incorrect password");
+            return;
+        }
+        localStorage.setItem("USER", email);
+        localStorage.setItem("USERIN", "TRUE");
+        window.location.href = "home.html";
+    });
+</script>
+</body>
+</html>

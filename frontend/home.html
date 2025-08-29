@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>UNISOFT To‑Do</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="bg-video">
+        <video autoplay muted loop playsinline>
+            <source src="videos/home.mp4" type="video/mp4">
+        </video>
+    </div>
+    
+    <div class="container">
+        <header class="header">
+            <h1>My Tasks</h1>
+            <div class="user-actions">
+                <span id="userEmail"></span>
+                <button id="logoutBtn">Logout</button>
+            </div>
+        </header>
+        <div class="options-bar">
+            <input type="date" id="dueDate">
+            <select id="priority">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+            <input type="text" id="search" onkeyup="searchTasks()" placeholder="Search tasks...">
+        </div>
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Add a new task...">
+            <button onclick="addTask()">Add</button>
+        </div>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+            const value =window.localStorage.getItem("USERIN");
+            if(value!="TRUE"){
+                 window.location.href="login.html";
+            }
+            document.getElementById("userEmail").textContent = localStorage.getItem("USER") || "";
+            document.getElementById("logoutBtn").onclick = function() {
+                localStorage.removeItem("USER");
+                localStorage.removeItem("USERIN");
+                window.location.href = "login.html";
+            };
+        </script>
+        <script src="todo.js" defer></script>
+
+           
+</body>
+</html>
